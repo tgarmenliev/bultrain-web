@@ -22,6 +22,8 @@
 .pm__dot--late circle, .pm__dot--late .pm__core { fill: var(--late); stroke: var(--surface); }
 .pm__dot--unknown circle, .pm__dot--unknown .pm__core { fill: var(--surface); stroke: var(--ink3); }
 .pm__dot { opacity: 0.72; }
+/* no delay reading: the place comes from the timetable alone, so the dot is pale */
+.pm__dot.pm__dot--unknown { opacity: 0.4; }
 .pm__map[data-zoom='far'] .pm__dot .pm__s { transform: scale(calc(var(--u) * 0.82)); }
 .pm__me .pm__core { stroke: var(--ink); stroke-width: 3; }
 .pm__me .pm__ring { fill: none; stroke: var(--accent); stroke-width: 3; animation: pm-ring 1.8s ease-out infinite; }
@@ -89,11 +91,12 @@
 .pm__summary .pm__small { grid-column: 1 / -1; margin-top: 8px; }
 .pm__wait { margin: 0; padding: 18px 16px; }
 
-.pm__legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; padding: 0; }
+.pm__estimate { margin: 14px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink2); }
+.pm__legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; padding: 0; }
 .pm__legend li { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--ink2); }
 .pm__sw { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; box-sizing: border-box; }
 .pm__sw--ok { background: var(--ok); } .pm__sw--late { background: var(--late); width: 13px; height: 13px; }
-.pm__sw--unknown { border: 2px solid var(--ink3); }
+.pm__sw--unknown { border: 2px solid var(--ink3); opacity: 0.55; }
 .pm__count { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink3); }
 
 @media (prefers-reduced-motion: reduce) { .pm__me .pm__ring { animation: none; opacity: 0.8; } }
