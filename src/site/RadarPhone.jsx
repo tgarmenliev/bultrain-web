@@ -373,7 +373,7 @@ export default function RadarPhone({ lang, t }) {
               </button>
               {more && (
                 <div className="pm__more">
-                  <p className="pm__small tnum">{pct === null ? r.noProgress : fill(r.progressLabel, { p: pct })}{stamp && current.lat !== null ? ` · ${fill(r.positionAt, { time: stamp })}` : ''}</p>
+                  <p className="pm__small tnum">{pct === null ? r.noProgress : fill(r.progressLabel, { p: pct })}{stamp && current.lat !== null ? ` · ${fill(kind(current.delayMin) === 'unknown' ? r.positionTimetable : r.positionAt, { time: stamp })}` : ''}</p>
                   <p>{r.bridge}</p>
                   <p className="pm__stores">
                     <a className="ds-btn ds-btn--sm ds-btn--ghost" href={APP_STORE} target="_blank" rel="noopener noreferrer">App Store</a>
@@ -394,6 +394,7 @@ export default function RadarPhone({ lang, t }) {
         </div>
       </div>
 
+      <p className="pm__estimate">{r.estimate}</p>
       <ul className="pm__legend">
         <li><i className="pm__sw pm__sw--ok" />{r.legendOk}</li>
         <li><i className="pm__sw pm__sw--late" />{r.legendLate}</li>

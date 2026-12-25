@@ -12,6 +12,8 @@
 .rad__dot--late circle:last-child { fill: var(--late); stroke: var(--surface); }
 .rad__dot--unknown circle:last-child { fill: var(--surface); stroke: var(--ink3); }
 .rad__dot[data-dim='true'] { opacity: 0.5; }
+/* no delay reading: the place comes from the timetable alone, so the dot is pale */
+.rad__dot--unknown:not(.is-sel), .rad__dot--unknown[data-dim='true'] { opacity: 0.4; }
 .rad__dot.is-hov circle:last-child { r: 13px; }
 .rad__dot.is-sel circle:last-child { r: 14px; stroke: var(--ink); stroke-width: 3.5; }
 .rad__ring { fill: none; stroke: var(--accent); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: rad-ring 1.9s ease-out infinite; }
@@ -19,11 +21,12 @@
 .rad__lbl { fill: var(--ink); font-size: 25px; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 8px; stroke-linejoin: round; pointer-events: none; }
 .rad__state { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 14px; font-weight: 700; color: var(--ink2); text-align: center; padding: 20px; }
 
-.rad__legend { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.rad__estimate { margin: 18px 0 0; font-size: 13.5px; font-weight: 600; color: var(--ink2); }
+.rad__legend { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .rad__legend li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink2); }
 .rad__sw { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; box-sizing: border-box; }
 .rad__sw--ok { background: var(--ok); } .rad__sw--late { background: var(--late); width: 18px; height: 18px; margin: -2px; }
-.rad__sw--unknown { background: var(--surface); border: 2.5px solid var(--ink3); }
+.rad__sw--unknown { background: var(--surface); border: 2.5px solid var(--ink3); opacity: 0.55; }
 .rad__count { margin: 14px 0 0; font-size: 13.5px; font-weight: 600; color: var(--ink3); }
 
 /* the picker: search, a panel for the chosen train, and a list */

@@ -25,14 +25,14 @@
   <img src="https://img.shields.io/badge/cookies-none-081534?style=flat-square" alt="No cookies">
 </p>
 
-> 🇧🇬 **BulTrain** показва закъсненията и местоположението на влаковете в България в реално време, има табла на гарите и аларма, която те известява, преди да пристигнеш. Това е кодът на сайта [bultrain.eu](https://bultrain.eu).
+> 🇧🇬 **BulTrain** показва закъсненията на влаковете в България на живо и приблизителното им място на картата, има табла на гарите и аларма, която те известява, преди да пристигнеш. Това е кодът на сайта [bultrain.eu](https://bultrain.eu).
 
 ## The app
 
 | Feature | What you get |
 |---|---|
 | **Live delays** | From the official public feed. If there is no live data, the app says so. |
-| **Live map** | The trains of Bulgaria on a map. Tap a train or a station. |
+| **Live map** | The trains of Bulgaria on a map. Positions are approximate, calculated from the timetable and delays. Tap a train or a station. |
 | **Station boards** | Departures and arrivals for 702 stations. |
 | **Smart alarm** | Wakes you near your station. Works offline; your location stays on the phone. |
 | **Journey tracking** | Live Activity on iPhone, an ongoing notification on Android, a card on Apple Watch. |
