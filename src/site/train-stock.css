@@ -1,0 +1,25 @@
+/* the picture of the chosen train and its last reported station (TrainStock.jsx) */
+.stock { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 22px; padding: 14px 14px 12px; border-radius: 14px; background: var(--surface); }
+/* the drawings have dark wheels and frames: on the dark theme they need a lighter ground */
+[data-theme='dark'] .stock { background: color-mix(in srgb, var(--ink) 16%, var(--raised)); }
+/* a long train fills the width; a short one keeps a sensible height instead of growing */
+.stock__train { display: block; width: 100%; height: auto; max-height: 44px; }
+.stock__line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.stock__line b { font-size: 14px; font-weight: 800; color: var(--ink); }
+
+.laststn { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; font-size: 15px; color: var(--ink); }
+.laststn > span { min-width: 0; }
+.laststn > span + span { text-align: right; }
+.laststn small { display: block; font-size: 12px; font-weight: 600; color: var(--ink3); }
+.laststn b { font-weight: 800; }
+.laststn .tnum { font-weight: 700; color: var(--ink2); white-space: nowrap; }
+
+/* inside the phone card, which is a grid of its own */
+.pm__summary > .stock, .pm__summary > .laststn { grid-column: 1 / -1; margin: 12px 0 0; }
+.pm__summary > .stock { padding: 12px 12px 10px; gap: 8px; }
+
+/* a train drawn at its last station: the sign on its dot, and the legend entry */
+.stnsign { fill: var(--surface); pointer-events: none; }
+.rad__dot--unknown .stnsign, .pm__dot--unknown .stnsign { fill: var(--ink3); }
+.stnlegend { width: 18px; height: 18px; flex-shrink: 0; margin: -2px; }
+.stnlegend circle { fill: var(--ink3); }

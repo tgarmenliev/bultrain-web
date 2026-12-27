@@ -13,6 +13,29 @@ export const clock = (iso) => {
   return d && !Number.isNaN(d.getTime()) ? d.toLocaleTimeString('bg-BG', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : null
 }
 
+// A station's clock shows Bulgarian time, wherever the visitor is.
+const stationClock = (ms) => new Date(ms).toLocaleTimeString('bg-BG', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Sofia' })
+/** When the train was at its last reported station; null when its delay there is not known. */
+export const lastSeen = (last) => (last.delayMinutes === null || last.delayMinutes === undefined ? null : stationClock(last.plannedAt + last.delayMinutes * 60_000))
+
+/**
+ * A train without a position of its own stands on the map at the last station it was reported at (`atStation`), and
+ * stays there until the next report: it is never moved between stations.
+ */
+const place = (x) => {
+  const last = x.lastStation
+  if (x.lat !== null || !last || typeof last.lat !== 'number' || typeof last.lon !== 'number') return x
+  return { ...x, lat: last.lat, lon: last.lon, atStation: true }
+}
+/** Changes with the station, so that a dot there appears in its new place instead of sliding to it. */
+export const dotKey = (x) => (x.atStation ? `${keyOf(x)}@${x.lastStation.station}` : keyOf(x))
+
+/** The time the train was at that station, for its label on the map; nothing for a train with a position of its own. */
+export function labelTime(train) {
+  const at = train.atStation ? lastSeen(train.lastStation) : null
+  return at ? ` · ${at}` : ''
+}
+
 export function useOnScreen(ref) {
   const [on, setOn] = useState(false)
   useEffect(() => {
@@ -27,7 +50,7 @@ export function useOnScreen(ref) {
 
 export function useTrainPicker(lang, onScreen) {
   const snap = useResource(radarResource, onScreen) // polls only while the map is on screen
-  const trains = useMemo(() => snap.data?.trains ?? [], [snap.data])
+  const trains = useMemo(() => (snap.data?.trains ?? []).map(place), [snap.data])
   const [query, setQuery] = useState('')
   const [picked, setPicked] = useState(null) // key chosen by the visitor
 

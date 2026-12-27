@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { Search, TrainFront } from 'lucide-react'
 import { BG_PATH, BG_SIZE, BG_CITIES, project } from '../data/bg-outline'
 import { stationName, trainLabel, routeText } from '../data/live'
-import { keyOf, fill, kind, delayText as sayDelay, clock, useOnScreen, useTrainPicker } from './useTrainPicker'
+import { keyOf, dotKey, labelTime, fill, kind, delayText as sayDelay, clock, useOnScreen, useTrainPicker } from './useTrainPicker'
+import { TrainStock, LastStation, StationSign, StationLegend } from './TrainStock'
 import './radar.css'
 
 const PAD = 36
@@ -54,7 +55,8 @@ export default function Radar({ lang, t }) {
   const delayText = (d) => sayDelay(r, d)
   const full = (x) => r.fullType[x.type] ?? null
   const missing = trains.length - placed.length
-  const stamp = clock(snap.data?.realtime?.positionsUpdatedAt) ?? clock(snap.data?.generatedAt)
+  // a train drawn at a station says when it was there, not when the positions were read
+  const stamp = current?.atStation ? null : clock(snap.data?.realtime?.positionsUpdatedAt) ?? clock(snap.data?.generatedAt)
 
   return (
     <div className="rad" ref={wrap}>
@@ -79,18 +81,20 @@ export default function Radar({ lang, t }) {
               const [px, py] = project(x.lon, x.lat)
               const kd = kind(x.delayMin)
               const sel = k === curKey
+              const size = sel ? 14 : x.atStation ? 12 : kd === 'late' ? 11 : 8.5
               return (
-                <g key={k} className={`rad__dot rad__dot--${kd}${sel ? ' is-sel' : ''}${k === hover ? ' is-hov' : ''}`}
+                <g key={dotKey(x)} className={`rad__dot rad__dot--${kd}${sel ? ' is-sel' : ''}${k === hover ? ' is-hov' : ''}`}
                   data-dim={curKey && !sel ? 'true' : undefined} style={{ transform: `translate(${px}px, ${py}px)` }}>
                   {sel && <circle className="rad__ring" r="18" />}
-                  <circle r={kd === 'late' ? 11 : 8.5} />
+                  <g><circle r={size} /></g>
+                  <StationSign train={x} r={size} />
                 </g>
               )
             })}
             {/* label of the selected / hovered train, drawn last so nothing covers it */}
             {placed.filter((x) => keyOf(x) === curKey || keyOf(x) === hover).map((x) => {
               const [px, py] = project(x.lon, x.lat)
-              return <text key={keyOf(x)} className="rad__lbl" x={px} y={py - 26}>{trainLabel(x.type, x.trainNum, lang)}</text>
+              return <text key={keyOf(x)} className="rad__lbl" x={px} y={py - 26}>{trainLabel(x.type, x.trainNum, lang)}{labelTime(x)}</text>
             })}
           </svg>
           {!snap.data && <p className="rad__state">{snap.status === 'error' ? t.network.unavailable : t.network.starting}</p>}
@@ -101,6 +105,7 @@ export default function Radar({ lang, t }) {
           <li><i className="rad__sw rad__sw--ok" />{r.legendOk}</li>
           <li><i className="rad__sw rad__sw--late" />{r.legendLate}</li>
           <li><i className="rad__sw rad__sw--unknown" />{r.legendUnknown}</li>
+          {trains.some((x) => x.atStation) && <StationLegend r={r} />}
         </ul>
         {snap.data && (
           <p className="rad__count tnum">
@@ -147,6 +152,8 @@ export default function Radar({ lang, t }) {
               <p className="rad__num tnum">{full(current) ? current.trainNum : trainLabel(current.type, current.trainNum, lang)}</p>
               <p className="rad__route">{routeText(current.from, current.to, lang) || r.noRoute}</p>
               <p className={`rad__delay rad__delay--${kind(current.delayMin)}`}>{delayText(current.delayMin)}</p>
+              <LastStation last={current.lastStation} r={r} lang={lang} />
+              <TrainStock stock={current.rollingStock} r={r} />
               {current.progress !== null && current.progress !== undefined ? (
                 <div className="rad__rail">
                   <div className="rad__bar" role="img" aria-label={fill(r.progressLabel, { p: Math.round(current.progress * 100) })}>

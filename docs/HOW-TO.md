@@ -20,11 +20,12 @@ npm run build      # изгражда dist/ и всички страници (т
 | Ревюта | `src/i18n/translations.js`, блок `press.reviews` |
 | **Нова версия на приложението** | `src/data/releases.js` (+ превод в `translations.js`, блок `releases.items`) |
 | Стъпки на тура | `translations.js`, блок `tour.steps` |
-| Данни на живо (табла, радар) | идват от `https://api.bultrain.eu`; не се пишат на ръка |
+| Данни на живо (табла, радар) | идват от `https://api.bultrain.eu`; не се пишат на ръка. Съставът и последната гара се виждат само докато на сървъра е включено `ROLLING_STOCK_API` |
 | Снимки и видео | `public/img/…`, `public/video/…`; оригиналите са в `design-source/inbox/` (не са в GitHub) и се обработват със `scripts/build-assets.mjs` и `scripts/build-app-update-assets.mjs` |
 | robots, llms.txt | `public/robots.txt`, `public/llms.txt` |
 | Жп линиите на картата за телефон | `src/data/bg-rail.js` (генериран). При промяна на мрежата: `node scripts/build-rail.mjs <папка с shapes.txt от GTFS static>` |
 | Картата „Избери влак“ | компютър: `src/site/Radar.jsx`; телефон: `src/site/RadarPhone.jsx`; обща логика: `src/site/useTrainPicker.js` |
+| Рисунките на влаковете | `public/img/trains/` (същите като в админ панела) и ширините им в `src/data/train-drawings.js`; показват се от `src/site/TrainStock.jsx`. Нова рисунка се добавя и на двете места |
 
 ## Често правени неща
 - **Нова версия на приложението:** добави един запис най-долу в `src/data/releases.js` и два реда превод. Няма нова секция и няма нов линк в менюто.
