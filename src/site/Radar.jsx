@@ -97,6 +97,7 @@ export default function Radar({ lang, t }) {
           {snap.data && placed.length === 0 && <p className="rad__state">{r.none}</p>}
         </div>
 
+        <p className="rad__estimate">{r.estimate}</p>
         <ul className="rad__legend">
           <li><i className="rad__sw rad__sw--ok" />{r.legendOk}</li>
           <li><i className="rad__sw rad__sw--late" />{r.legendLate}</li>
@@ -156,7 +157,7 @@ export default function Radar({ lang, t }) {
                   <p className="tnum">{fill(r.progressLabel, { p: Math.round(current.progress * 100) })}</p>
                 </div>
               ) : <p className="rad__small">{r.noProgress}</p>}
-              <p className="rad__small tnum">{current.lat === null ? r.noPosition : stamp ? fill(r.positionAt, { time: stamp }) : ''}</p>
+              <p className="rad__small tnum">{current.lat === null ? r.noPosition : stamp ? fill(kind(current.delayMin) === 'unknown' ? r.positionTimetable : r.positionAt, { time: stamp }) : ''}</p>
               <p className="rad__bridge">{r.bridge}</p>
               <p className="rad__stores">
                 <a className="ds-btn ds-btn--sm ds-btn--ghost" href={APP_STORE} target="_blank" rel="noopener noreferrer">App Store</a>

@@ -64,8 +64,8 @@ const jsonLd = (m) => JSON.stringify({
       '@type': 'MobileApplication', '@id': 'https://bultrain.eu/#app', name: 'BulTrain', url: 'https://bultrain.eu/',
       alternateName: 'БулТрейн', applicationCategory: 'TravelApplication', operatingSystem: 'iOS, Android',
       description: m.lang === 'bg'
-        ? 'BulTrain показва закъснения и позиции на влаковете в България в реално време, табла на гари, умна аларма за пристигане и запазени пътувания.'
-        : 'Real-time delays, positions and station boards for trains in Bulgaria, a smart arrival alarm and saved trips.',
+        ? 'BulTrain показва закъсненията на влаковете в България на живо, приблизителната им локация на картата, табла на гари, умна аларма за пристигане и запазени пътувания.'
+        : 'Live delays, approximate positions and station boards for trains in Bulgaria, a smart arrival alarm and saved trips.',
       image: 'https://bultrain.eu/og.jpg', inLanguage: ['bg', 'en'],
       screenshot: ['https://bultrain.eu/img/app/dark-bg-board.webp', 'https://bultrain.eu/img/app/dark-bg-route.webp', 'https://bultrain.eu/img/app/dark-bg-alarm.webp'],
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
