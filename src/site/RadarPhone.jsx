@@ -3,8 +3,9 @@ import { ChevronUp, LocateFixed, Maximize, Minus, Plus, Search, TrainFront, X } 
 import { BG_PATH, BG_SIZE, BG_CITIES, BG_TOWNS, project } from '../data/bg-outline'
 import { BG_RAIL } from '../data/bg-rail'
 import { stationName, trainLabel, routeText } from '../data/live'
-import { keyOf, fill, kind, delayText, clock, useOnScreen, useTrainPicker } from './useTrainPicker'
+import { keyOf, dotKey, labelTime, fill, kind, delayText, clock, useOnScreen, useTrainPicker } from './useTrainPicker'
 import { prefersReducedMotion as reduced, fadeIn } from '../data/motion'
+import { TrainStock, LastStation, StationSign, StationLegend } from './TrainStock'
 import './radar-phone.css'
 
 const APP_STORE = 'https://apps.apple.com/bg/app/bultrain-train-schedules-bg/id6759790703'
@@ -262,7 +263,8 @@ export default function RadarPhone({ lang, t }) {
   const places = [...BG_CITIES.map((c) => [...c, !BIG.has(c[0])]), ...BG_TOWNS.map((c) => [...c, true])]
   const following = view.follow && !moved
   const list = searching ? matches : matches.slice(0, SHOWN_WHEN_IDLE)
-  const stamp = clock(snap.data?.realtime?.positionsUpdatedAt) ?? clock(snap.data?.generatedAt)
+  // a train drawn at a station says when it was there, not when the positions were read
+  const stamp = current?.atStation ? null : clock(snap.data?.realtime?.positionsUpdatedAt) ?? clock(snap.data?.generatedAt)
   const full = current ? r.fullType[current.type] ?? null : null
   const pct = current && current.progress !== null && current.progress !== undefined ? Math.round(current.progress * 100) : null
   const missing = trains.length - placed.length
@@ -288,18 +290,19 @@ export default function RadarPhone({ lang, t }) {
             if (k === curKey) return null // drawn last, on top
             const [px, py] = project(x.lon, x.lat)
             return (
-              <g key={k} style={{ transform: `translate(${px}px, ${py}px)` }} className={`pm__dot pm__dot--${kind(x.delayMin)}`}>
-                <g className="pm__s"><circle r={kind(x.delayMin) === 'late' ? 6.5 : 5.5} /></g>
+              <g key={dotKey(x)} style={{ transform: `translate(${px}px, ${py}px)` }} className={`pm__dot pm__dot--${kind(x.delayMin)}`}>
+                <g className="pm__s"><circle r={x.atStation ? 8 : kind(x.delayMin) === 'late' ? 6.5 : 5.5} /><StationSign train={x} r={8} /></g>
               </g>
             )
           })}
           {/* keyed by train: a newly chosen one appears where it is (it used to slide over from the previous one) */}
           {spot && (
-            <g key={curKey} style={{ transform: `translate(${sx}px, ${sy}px)` }} className={`pm__me pm__dot--${kind(current.delayMin)}`}>
+            <g key={dotKey(current)} style={{ transform: `translate(${sx}px, ${sy}px)` }} className={`pm__me pm__dot--${kind(current.delayMin)}`}>
               <g className="pm__s">
                 <circle className="pm__ring" r="15" />
                 <circle className="pm__core" r="11" />
-                <text className="pm__lbl" y="-22">{trainLabel(current.type, current.trainNum, lang)}</text>
+                <StationSign train={current} r={11} />
+                <text className="pm__lbl" y="-22">{trainLabel(current.type, current.trainNum, lang)}{labelTime(current)}</text>
               </g>
             </g>
           )}
@@ -362,6 +365,8 @@ export default function RadarPhone({ lang, t }) {
                 </span>
                 <span className={`pm__delay pm__d--${kind(current.delayMin)}`}>{kind(current.delayMin) === 'unknown' ? r.delayUnknownShort : delayText(r, current.delayMin)}</span>
                 <span className="pm__route">{routeText(current.from, current.to, lang) || r.noRoute}</span>
+                <LastStation last={current.lastStation} r={r} lang={lang} />
+                <TrainStock stock={current.rollingStock} r={r} />
                 {pct !== null && (
                   <span className="pm__rail">
                     <span className="pm__bar" role="img" aria-label={fill(r.progressLabel, { p: pct })}><i style={{ width: `${pct}%` }} /><em style={{ left: `${pct}%` }}><TrainFront size={13} strokeWidth={2.4} /></em></span>
@@ -399,6 +404,7 @@ export default function RadarPhone({ lang, t }) {
         <li><i className="pm__sw pm__sw--ok" />{r.legendOk}</li>
         <li><i className="pm__sw pm__sw--late" />{r.legendLate}</li>
         <li><i className="pm__sw pm__sw--unknown" />{r.legendUnknown}</li>
+        {trains.some((x) => x.atStation) && <StationLegend r={r} />}
       </ul>
       {snap.data && <p className="pm__count tnum">{missing === 0 ? fill(r.allOnMap, { total: trains.length }) : fill(r.onMap, { shown: placed.length, total: trains.length, missing })}</p>}
     </div>
