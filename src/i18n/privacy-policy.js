@@ -19,6 +19,7 @@ export const privacyBg = {
     '<strong>Местоположението Ви не напуска телефона.</strong> Умната аларма го използва само на Вашето устройство.',
     'За известията за закъснение и Live Activity нашият сървър пази случаен идентификатор на инсталацията, токен за известия и пътуванията, за които сте включили известия (влак, гари, часове).',
     'Тези данни се изтриват автоматично: при премахване на приложението, след 180 дни без активност, а пътуванията – 7 дни след края им.',
+    'Когато споделите пътуване, всеки с линка вижда къде е влакът, а не къде сте Вие. Линкът спира един час след пристигането или когато го спрете.',
     'Уебсайтът не използва бисквитки, анализ или реклама.',
   ],
   sections: [
@@ -50,11 +51,27 @@ export const privacyBg = {
       ],
     },
     {
+      title: 'Споделяне на пътуване',
+      blocks: [
+        { p: 'Когато натиснете „Сподели“, сървърът създава линк към едно пътуване. Който го отвори, вижда на bultrain.eu гарите, часовете, закъснението и приблизително къде е влакът.' },
+        {
+          ul: [
+            '<strong>Какво записваме:</strong> влака, гарите, датата и часовете, последните данни за закъснението и отпечатъци (хеш) на два случайни кода – един за линка и един за спирането му. От отпечатък линкът не може да се възстанови.',
+            '<strong>Какво не записваме:</strong> име, телефон, местоположение, идентификатор на инсталацията, както и кой е създал или отворил линка. Показваме къде е влакът, а не къде е телефонът Ви.',
+            '<strong>Кой вижда пътуването:</strong> всеки, който има линка, включително ако някой го препрати. Изпращайте го само на хора, на които имате доверие.',
+            '<strong>Как се спира:</strong> с „Спри споделянето“ в приложението. Записът се изтрива веднага. Иначе изтича сам в срока, описан по-долу.',
+            '<strong>Когато отворите споделен линк:</strong> страницата пита сървъра ни веднъж в минута, докато е на екрана. IP адресът Ви се обработва както при останалите заявки. Кодът не влиза в журналите ни.',
+          ],
+        },
+      ],
+    },
+    {
       title: 'За какво използваме данните и на какво основание',
       blocks: [
         {
           ul: [
             'Изпращане на известия за закъснение и Live Activity за пътуванията, които сте избрали. Основание: <strong>изпълнение на услугата</strong>, която сте поискали, и <strong>Вашето съгласие</strong> за известията (разрешението, което давате в устройството си).',
+            'Показване на споделено пътуване на хората с линка. Основание: <strong>изпълнение на услугата</strong>, която сте поискали.',
             'Сигурност на услугата и защита от злоупотреби, включително ограничаване на честотата на заявките. Основание: <strong>наш легитимен интерес</strong> услугата да работи надеждно и безопасно.',
           ],
         },
@@ -72,7 +89,8 @@ export const privacyBg = {
               ['Пътувания с включени известия', '7 дни след края на пътуването. Край е ръчното спиране, потвърденото пристигане или, автоматично, до 45 минути след планираното пристигане.'],
               ['Дневник на изпратените известия', '48 часа.'],
               ['Токен на Live Activity', 'До 2 часа след планираното пристигане (на практика до около 3 часа).'],
-              ['Резервни копия на базата данни', '30 дни на сървъра и 180 дни в отделно хранилище. Съдържат същите данни като базата.'],
+              ['Споделени пътувания', 'До 1 час след пристигането и най-много 12 часа след пристигането по разписание; или веднага, когато спрете споделянето.'],
+              ['Резервни копия на базата данни', '30 дни на сървъра и 180 дни в отделно хранилище. Съдържат същите данни като базата, <strong>без споделените пътувания</strong>: те не влизат в копията.'],
               ['Журнали на приложението (сървъра)', 'До около 14 дни. Идентификаторът се записва само с първите 8 знака.'],
               ['Журнали на уеб сървъра', 'До около 14 дни: IP адрес, час и адрес на заявката. Идентификаторът на инсталацията не е в тях.'],
               ['Журнали на Cloudflare', `Cloudflare поддържа собствени журнали, чийто срок не контролираме. Вижте политиката на ${CF}.`],
@@ -84,7 +102,7 @@ export const privacyBg = {
     },
     {
       title: 'IP адреси',
-      blocks: [{ p: 'Заявките към нашия сървър минават през Cloudflare (прокси). Cloudflare и уеб сървърът обработват IP адреса Ви, за да върнат отговор и да защитят услугата. Ограничението на честотата на заявките държи IP адреса само в паметта, за по-малко от минута. Не свързваме IP адресите с идентификатора на инсталацията.' }],
+      blocks: [{ p: 'Заявките към нашия сървър минават през Cloudflare (прокси). Cloudflare и уеб сървърът обработват IP адреса Ви, за да върнат отговор и да защитят услугата. Ограничението на честотата на заявките държи IP адреса само в паметта: около минута, а при създаване на линк за споделяне – до около два часа. Не свързваме IP адресите с идентификатора на инсталацията.' }],
     },
     {
       title: 'Кой получава данни',
@@ -153,6 +171,7 @@ export const privacyEn = {
     '<strong>Your location never leaves your phone.</strong> The Smart Alarm uses it only on your device.',
     'For delay notifications and Live Activities, our server keeps a random installation ID, a notification token and the trips you turned notifications on for (train, stations, times).',
     'This data is deleted automatically: when the app is removed, after 180 days of inactivity, and trips 7 days after they end.',
+    'When you share a trip, anyone with the link sees where the train is, not where you are. The link stops an hour after the arrival, or when you stop it.',
     'The website uses no cookies, analytics or advertising.',
   ],
   sections: [
@@ -184,11 +203,27 @@ export const privacyEn = {
       ],
     },
     {
+      title: 'Sharing a trip',
+      blocks: [
+        { p: 'When you tap “Share”, the server creates a link to one trip. Whoever opens it sees, on bultrain.eu, the stations, the times, the delay and roughly where the train is.' },
+        {
+          ul: [
+            '<strong>What we store:</strong> the train, the stations, the date and times, the latest delay data, and fingerprints (hashes) of two random codes – one for the link and one for stopping it. The link cannot be rebuilt from a fingerprint.',
+            '<strong>What we do not store:</strong> a name, phone number, location or installation ID, or who created or opened the link. We show where the train is, not where your phone is.',
+            '<strong>Who can see the trip:</strong> anyone who has the link, including when somebody forwards it. Send it only to people you trust.',
+            '<strong>How to stop it:</strong> with “Stop sharing” in the app. The record is deleted immediately. Otherwise it expires by itself, as described below.',
+            '<strong>When you open a shared link:</strong> the page asks our server once a minute while it is on screen. Your IP address is processed as with any other request. The code does not enter our logs.',
+          ],
+        },
+      ],
+    },
+    {
       title: 'What we use the data for, and on what basis',
       blocks: [
         {
           ul: [
             'Sending delay notifications and Live Activities for the trips you chose. Basis: <strong>providing the service</strong> you asked for, and <strong>your consent</strong> to notifications (the permission you give in your device).',
+            'Showing a shared trip to the people who have the link. Basis: <strong>providing the service</strong> you asked for.',
             'Keeping the service secure and protecting it from abuse, including rate limiting of requests. Basis: <strong>our legitimate interest</strong> in keeping the service reliable and safe.',
           ],
         },
@@ -206,7 +241,8 @@ export const privacyEn = {
               ['Trips with notifications on', '7 days after the trip ends. The end is a manual stop, a confirmed arrival or, automatically, up to 45 minutes after the planned arrival.'],
               ['Log of notifications sent', '48 hours.'],
               ['Live Activity token', 'Up to 2 hours after the planned arrival (in practice up to about 3 hours).'],
-              ['Database backups', '30 days on the server and 180 days in separate storage. They contain the same data as the database.'],
+              ['Shared trips', 'Up to 1 hour after the arrival and at most 12 hours after the planned arrival; or deleted immediately when you stop sharing.'],
+              ['Database backups', '30 days on the server and 180 days in separate storage. They contain the same data as the database, <strong>except shared trips</strong>, which are not backed up.'],
               ['Application (server) logs', 'Up to about 14 days. The identifier is recorded only as its first 8 characters.'],
               ['Web server logs', 'Up to about 14 days: IP address, time and the address requested. The installation ID is not in them.'],
               ['Cloudflare logs', `Cloudflare keeps its own logs, whose retention we do not control. See the ${CF} privacy policy.`],
@@ -218,7 +254,7 @@ export const privacyEn = {
     },
     {
       title: 'IP addresses',
-      blocks: [{ p: 'Requests to our server pass through Cloudflare (a proxy). Cloudflare and the web server process your IP address to return a response and to protect the service. The rate limiter keeps the IP address in memory only, for less than a minute. We do not link IP addresses to the installation ID.' }],
+      blocks: [{ p: 'Requests to our server pass through Cloudflare (a proxy). Cloudflare and the web server process your IP address to return a response and to protect the service. The rate limiter keeps the IP address in memory only: for about a minute, or up to about two hours when a sharing link is created. We do not link IP addresses to the installation ID.' }],
     },
     {
       title: 'Who receives data',

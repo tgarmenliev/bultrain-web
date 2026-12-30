@@ -8,7 +8,7 @@
 // Nothing is computed here: null means "no data" and is passed through untouched.
 import { useEffect, useState, useSyncExternalStore } from 'react'
 
-const API = import.meta.env.VITE_API_BASE || 'https://api.bultrain.eu'
+export const API = import.meta.env.VITE_API_BASE || 'https://api.bultrain.eu'
 export const STALE_MS = 15 * 60_000
 
 function createResource(path, intervalMs) {

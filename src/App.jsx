@@ -13,7 +13,7 @@ import SupportSection from './site/SupportSection'
 import Footer from './site/Footer'
 import ScrollProgress from './components/ScrollProgress'
 import LangSuggest from './site/LangSuggest'
-import { stripLang } from './i18n/routes'
+import { normalizePath, stripLang } from './i18n/routes'
 // Pages other than the home page load on demand. `loaders` lets the entry point fetch the right one *before*
 // hydrating, so a prerendered page is never swapped for a loading placeholder.
 const loaders = {
@@ -22,6 +22,7 @@ const loaders = {
   '/privacy-app': () => import('./pages/PrivacyApp'),
   '/terms': () => import('./pages/Terms'),
   '/contact': () => import('./pages/Contact'),
+  '/trip': () => import('./pages/Trip'),
   '*': () => import('./pages/NotFound'),
 }
 const page = (path) => lazy(loaders[path])
@@ -30,6 +31,7 @@ const Privacy = page('/privacy')
 const PrivacyApp = page('/privacy-app')
 const Terms = page('/terms')
 const Contact = page('/contact')
+const Trip = page('/trip')
 const NotFound = page('*')
 
 /** Start loading the code for a language-less path (e.g. "/privacy"); resolves when it is ready. The home page's lazy part is the radar map. */
@@ -81,13 +83,15 @@ export default function App() {
   // routes are written without the language prefix: "/en/privacy" is matched as "/privacy"
   const location = useLocation()
   const routed = { ...location, pathname: stripLang(location.pathname) }
+  // a shared trip is opened by somebody waiting for a train, not visiting the website: no menu, no offers
+  const bare = normalizePath(routed.pathname) === '/trip'
   return (
     <div style={{ position: 'relative' }}>
-      <ScrollProgress />
+      {!bare && <ScrollProgress />}
       <ScrollToTop />
       <RouteMeta />
-      <LangSuggest />
-      <Nav />
+      {!bare && <LangSuggest />}
+      {!bare && <Nav />}
       <Suspense fallback={<div style={{ minHeight: '70vh' }} />}>
       <Routes location={routed}>
         <Route path="/" element={<Home />} />
@@ -95,11 +99,12 @@ export default function App() {
         <Route path="/privacy-app" element={<PrivacyApp />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/trip" element={<Trip />} />
         <Route path="/design" element={<DesignSystem />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
-      <Footer />
+      {!bare && <Footer />}
     </div>
   )
 }

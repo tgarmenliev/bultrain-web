@@ -8,6 +8,8 @@ function setMeta(selector, attr, name, content) {
   el.setAttribute('content', content)
 }
 
+const removeAll = (selector) => document.head.querySelectorAll(selector).forEach((el) => el.remove())
+
 /**
  * Keeps <title>, description, canonical, language alternates and Open Graph in step when the visitor
  * navigates inside the app. The first load already has the right values (written at build time).
@@ -21,14 +23,18 @@ export default function RouteMeta() {
     setMeta('meta[name="description"]', 'name', 'description', m.description)
     setMeta('meta[property="og:title"]', 'property', 'og:title', m.title)
     setMeta('meta[property="og:description"]', 'property', 'og:description', m.description)
-    setMeta('meta[property="og:url"]', 'property', 'og:url', m.url)
+    if (m.url) setMeta('meta[property="og:url"]', 'property', 'og:url', m.url)
+    else removeAll('meta[property="og:url"]')
     setMeta('meta[property="og:locale"]', 'property', 'og:locale', m.locale)
     setMeta('meta[property="og:locale:alternate"]', 'property', 'og:locale:alternate', m.localeAlt)
 
-    const canonical = document.head.querySelector('link[rel="canonical"]')
-    if (canonical) canonical.setAttribute('href', m.canonical)
-
-    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove())
+    removeAll('link[rel="canonical"], link[rel="alternate"][hreflang]')
+    if (m.canonical) {
+      const link = document.createElement('link')
+      link.rel = 'canonical'
+      link.href = m.canonical
+      document.head.appendChild(link)
+    }
     for (const a of m.alternates) {
       const link = document.createElement('link')
       link.rel = 'alternate'
