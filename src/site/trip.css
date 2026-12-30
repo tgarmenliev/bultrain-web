@@ -2,7 +2,9 @@
    the vw limits keep the largest text on a narrow screen in one piece. */
 .trip { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; max-width: 34rem; margin: 0 auto; padding: 0 20px; }
 .trip__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 16px 0; }
-.trip__main { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 8px; overflow-wrap: anywhere; hyphens: auto; }
+.trip__main { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 8px; overflow-wrap: anywhere; }
+/* long station names only: without the limit, ordinary words are split too */
+@supports (hyphenate-limit-chars: 14 5 5) { .trip__main { hyphens: auto; hyphenate-limit-chars: 14 5 5; } }
 .trip__main p, .trip__main h2, .trip__main dl, .trip__main dd, .trip__main ol { margin: 0; padding: 0; }
 
 .trip__title { margin: 0 0 4px; font-size: min(1.625rem, 9vw); font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
