@@ -9,7 +9,6 @@ import './train-stock.css'
 
 /** '44061' → '44 061', the way it is painted on the locomotive. */
 const locoNumber = (n) => `${n.slice(0, 2)} ${n.slice(2)}`
-const dayMonth = (ymd) => ymd.split('-').slice(1).reverse().join('.')
 
 /** The vehicles side by side, first one on the left. */
 function TrainPicture({ vehicles }) {
@@ -27,12 +26,12 @@ function TrainPicture({ vehicles }) {
 /** The train's picture, how many wagons (always the reported count) and which locomotive or trainset. */
 export function TrainStock({ stock, r }) {
   if (!stock) return null
-  const { kind, series, loco, wagons, vehicles, seenOn, current } = stock
+  const { kind, series, loco, wagons, vehicles, usual, current } = stock
   const drawn = vehicles.length > 0 && vehicles.every((id) => id in DRAWING_WIDTH)
   const number = loco ? locoNumber(loco) : null
   const trainset = kind === 'trainset'
   let name = null
-  if (!current) name = fill(r.stockOn, { date: dayMonth(seenOn) }) // how it last ran, not what is running now
+  if (!current) name = usual?.of === 1 ? r.stockLast : r.stockUsual // not reported yet today: how it runs on other days
   else if (trainset) name = [TRAINSET_NAME[series], number].filter(Boolean).join(' ')
   else if (number) name = fill(r.loco, { n: number })
   return (
