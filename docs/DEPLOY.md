@@ -17,6 +17,7 @@
 | `/en` (английски) | `en.html` |
 | `/privacy`, `/terms`, `/contact`, `/privacy-app` | `privacy.html` … |
 | `/en/privacy`, `/en/terms`, `/en/contact` | `en/privacy.html` … |
+| `/trip`, `/en/trip` (споделено пътуване; кодът е след `#`; извън търсачките) | `trip.html`, `en/trip.html` |
 | непознат адрес | `404.html` (със статус 404) |
 
 Плоски файлове `име.html` работят с „чисти адреси" (без `.html`) на Netlify, Cloudflare Pages, Vercel и nginx.

@@ -1,5 +1,6 @@
 // Runs after `vite build` (npm "postbuild"): writes the host config files into dist/.
 //  - _headers   : security + caching headers (Netlify and Cloudflare Pages read this file)
+//                 /trip gets a second Referrer-Policy: hosts join the two and browsers use the last one
 //  (no _redirects: every page is prerendered to its own file, and unknown addresses get dist/404.html)
 // The Content-Security-Policy needs the SHA-256 of the inline theme script in index.html, so it is
 // computed here from the built file and can never go stale.
@@ -47,6 +48,10 @@ const headers = `/*
 
 /
   Cache-Control: no-cache
+
+${['/trip', '/en/trip'].map((p) => `${p}
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex`).join('\n\n')}
 `
 writeFileSync('dist/_headers', headers)
 console.log('post-build: _headers written (CSP script hash sha256-' + hash.slice(0, 10) + '...)')

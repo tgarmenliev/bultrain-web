@@ -28,7 +28,7 @@ const cssOfChunk = (key, seen = new Set()) => {
 const PAGE_CHUNKS = {
   '/': ['src/site/Radar.jsx'],
   '/privacy': ['src/pages/Privacy.jsx'], '/privacy-app': ['src/pages/PrivacyApp.jsx'], '/terms': ['src/pages/Terms.jsx'],
-  '/contact': ['src/pages/Contact.jsx'], '/design': ['src/site/DesignSystem.jsx'],
+  '/contact': ['src/pages/Contact.jsx'], '/trip': ['src/pages/Trip.jsx'], '/design': ['src/site/DesignSystem.jsx'],
 }
 const entryKey = Object.keys(manifest).find((k) => manifest[k].isEntry)
 const baseCss = [...new Set(cssOfChunk(entryKey))]
@@ -64,8 +64,8 @@ const jsonLd = (m) => JSON.stringify({
       '@type': 'MobileApplication', '@id': 'https://bultrain.eu/#app', name: 'BulTrain', url: 'https://bultrain.eu/',
       alternateName: 'БулТрейн', applicationCategory: 'TravelApplication', operatingSystem: 'iOS, Android',
       description: m.lang === 'bg'
-        ? 'BulTrain показва закъснения и позиции на влаковете в България в реално време, табла на гари, умна аларма за пристигане и запазени пътувания.'
-        : 'Real-time delays, positions and station boards for trains in Bulgaria, a smart arrival alarm and saved trips.',
+        ? 'BulTrain показва закъсненията на влаковете в България на живо, приблизителната им локация на картата, табла на гари, умна аларма за пристигане и запазени пътувания.'
+        : 'Live delays, approximate positions and station boards for trains in Bulgaria, a smart arrival alarm and saved trips.',
       image: 'https://bultrain.eu/og.jpg', inLanguage: ['bg', 'en'],
       screenshot: ['https://bultrain.eu/img/app/dark-bg-board.webp', 'https://bultrain.eu/img/app/dark-bg-route.webp', 'https://bultrain.eu/img/app/dark-bg-alarm.webp'],
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
@@ -87,16 +87,17 @@ function page(url, body) {
   html = once(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(m.title)}</title>`)
   html = once(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeAttr(m.description)}" />`)
   html = once(html, /<link rel="canonical" href="[^"]*" \/>/, [
-    `<link rel="canonical" href="${m.canonical}" />`,
+    m.canonical ? `<link rel="canonical" href="${m.canonical}" />` : '',
     ...m.alternates.map((a) => `    <link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`),
   ].join('\n'))
   html = once(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeAttr(m.title)}" />`)
   html = once(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeAttr(m.description)}" />`)
-  html = once(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${m.url}" />`)
+  html = once(html, /<meta property="og:url" content="[^"]*" \/>/, m.url ? `<meta property="og:url" content="${m.url}" />` : '')
   html = once(html, /<script type="application\/ld\+json" data-generated="prerender"><\/script>/, `<script type="application/ld+json">${jsonLd(m)}</script>`)
   html = once(html, /<meta property="og:locale" content="[^"]*" \/>/, `<meta property="og:locale" content="${m.locale}" />`)
   html = once(html, /<meta property="og:locale:alternate" content="[^"]*" \/>/, `<meta property="og:locale:alternate" content="${m.localeAlt}" />`)
   if (m.noindex) html = once(html, /<\/title>/, '</title>\n    <meta name="robots" content="noindex" />')
+  if (path === '/trip') html = once(html, /<meta name="apple-itunes-app"[^>]*>/, '') // no app banner above the train
   return once(html, /<div id="root"><\/div>/, `<div id="root" data-prerendered="${url}">${body}</div>`)
 }
 
@@ -104,7 +105,7 @@ function page(url, body) {
 const fileFor = (url) => (url === '/' ? 'index.html' : `${url.slice(1)}.html`)
 const targets = []
 for (const lang of ['bg', 'en']) {
-  for (const p of ['/', '/privacy', '/privacy-app', '/terms', '/contact']) {
+  for (const p of ['/', '/privacy', '/privacy-app', '/terms', '/contact', '/trip']) {
     targets.push(lang === 'en' ? (p === '/' ? '/en' : `/en${p}`) : p)
   }
 }
