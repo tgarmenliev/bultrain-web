@@ -1,5 +1,5 @@
 import { translations } from '../i18n/translations'
-import { SITE_ORIGIN, PAGES, stripLang, langOf, localize } from '../i18n/routes'
+import { SITE_ORIGIN, PAGES, stripLang, langOf, localize, normalizePath } from '../i18n/routes'
 
 const abs = (path) => SITE_ORIGIN + (path === '/' ? '/' : path)
 
@@ -10,7 +10,7 @@ const abs = (path) => SITE_ORIGIN + (path === '/' ? '/' : path)
  */
 export function pageMeta(pathname) {
   const lang = langOf(pathname)
-  const path = stripLang(pathname)
+  const path = normalizePath(stripLang(pathname))
   const t = translations[lang]
   const pages = {
     '/': [t.meta.title, t.meta.description],

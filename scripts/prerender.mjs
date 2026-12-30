@@ -97,7 +97,11 @@ function page(url, body) {
   html = once(html, /<meta property="og:locale" content="[^"]*" \/>/, `<meta property="og:locale" content="${m.locale}" />`)
   html = once(html, /<meta property="og:locale:alternate" content="[^"]*" \/>/, `<meta property="og:locale:alternate" content="${m.localeAlt}" />`)
   if (m.noindex) html = once(html, /<\/title>/, '</title>\n    <meta name="robots" content="noindex" />')
-  if (path === '/trip') html = once(html, /<meta name="apple-itunes-app"[^>]*>/, '') // no app banner above the train
+  if (path === '/trip') {
+    html = once(html, /<meta name="apple-itunes-app"[^>]*>/, '') // no app banner above the train
+    html = once(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="https://bultrain.eu/og-trip-${m.lang}.jpg" />`)
+    html = once(html, /<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${escapeAttr(m.title)}" />`)
+  }
   return once(html, /<div id="root"><\/div>/, `<div id="root" data-prerendered="${url}">${body}</div>`)
 }
 
