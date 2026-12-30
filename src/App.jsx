@@ -82,9 +82,9 @@ function ScrollToTop() {
 export default function App() {
   // routes are written without the language prefix: "/en/privacy" is matched as "/privacy"
   const location = useLocation()
-  const routed = { ...location, pathname: stripLang(location.pathname) }
+  const routed = { ...location, pathname: normalizePath(stripLang(location.pathname)) }
   // a shared trip is opened by somebody waiting for a train, not visiting the website: no menu, no offers
-  const bare = normalizePath(routed.pathname) === '/trip'
+  const bare = routed.pathname === '/trip'
   return (
     <div style={{ position: 'relative' }}>
       {!bare && <ScrollProgress />}

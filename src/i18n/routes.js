@@ -18,8 +18,12 @@ export const localize = (path, lang) => {
   return p === '/' ? '/en' : `/en${p}`
 }
 
-/** No trailing slash (except the root), so "/privacy/" and "/privacy" are the same page. */
+/**
+ * The address without what does not choose the page: a trailing slash ("/privacy/"), and the two stations of a shared
+ * trip ("/trip/2-6"), which are there only for the card messengers draw under the link (functions/_trip-card.js).
+ */
 export const normalizePath = (pathname) => (pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname)
+  .replace(/^((?:\/en)?\/trip)\/[^/]+$/, '$1')
 
 /** Pages that exist in both languages (privacy-app is one bilingual page). */
 export const PAGES = ['/', '/privacy', '/privacy-app', '/terms', '/contact']
