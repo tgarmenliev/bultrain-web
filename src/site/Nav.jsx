@@ -7,7 +7,7 @@ import { useTheme } from '../theme/ThemeContext'
 import { useStoreLink } from '../data/stores'
 import './nav.css'
 
-function LangSwitch() {
+export function LangSwitch() {
   const { lang, setLanguage, t } = useLanguage()
   return (
     <div className="nav-lang" role="group" aria-label={t.nav.language} data-lang={lang}>

@@ -18,6 +18,7 @@ export function pageMeta(pathname) {
     '/terms': [`${t.terms.heading} · BulTrain`, t.terms.intro],
     '/contact': [`${t.contact.heading} · BulTrain`, t.contact.subheading],
     '/privacy-app': ['BulTrain App Privacy Policy', t.meta.description],
+    '/trip': [t.trip.metaTitle, t.trip.metaDescription],
     '/design': [`${t.meta.design} · BulTrain`, t.meta.description],
   }
   const known = path in pages
@@ -34,10 +35,14 @@ export function pageMeta(pathname) {
       ]
     : []
 
+  // A shared trip has no address of its own to give: the real one ends in "#<code>", and an app that re-shares the
+  // canonical address would send a link without it.
+  const url = path === '/trip' ? null : abs(canonicalPath)
+
   return {
     lang, title, description,
-    url: abs(canonicalPath),
-    canonical: abs(canonicalPath),
+    url,
+    canonical: url,
     alternates,
     locale: lang === 'bg' ? 'bg_BG' : 'en_GB',
     localeAlt: lang === 'bg' ? 'en_GB' : 'bg_BG',
