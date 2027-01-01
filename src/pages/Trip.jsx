@@ -80,6 +80,7 @@ function Arrival({ trip }) {
     const legNames = (leg) => ({ from: name(leg.from), to: name(leg.to) })
     const reasons = [
       ...trip.legs.filter((l) => l.status).map((l) => fill(l.status === 'cancelled' ? w.cancelled : w.notStopping, legNames(l))),
+      ...trip.legs.filter((l) => l.unconfirmed).map((l) => fill(w.unconfirmed, legNames(l))),
       ...trip.connections.filter((c, i) => c.atRisk && !trip.legs[i].status && !trip.legs[i + 1].status).map((c) => fill(w.risk, { at: at(c.station) })),
     ]
     return (
